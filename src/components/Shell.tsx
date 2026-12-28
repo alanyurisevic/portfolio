@@ -1,12 +1,25 @@
 import { useEffect, useState } from 'react'
 import { colophon, site } from '../content/site'
-import { prefersStill, togglePaused, usePaused } from '../lib/motion'
+import { prefersStill, togglePaused, useCovered, usePaused } from '../lib/motion'
 import { Button, Link, Reveal, Split } from './Text'
 
 export function PauseButton() {
   const paused = usePaused(), [show, setShow] = useState(false)
   useEffect(() => setShow(!prefersStill()), [])
   return show ? <button className="pause" type="button" aria-label={paused ? 'Play motion' : 'Pause motion'} onClick={togglePaused} /> : null
+}
+
+/** Sits at the bottom of the first screen until the visitor starts to scroll. Pressing it moves down a screen. */
+export function ScrollCue() {
+  const paused = usePaused(), covered = useCovered(), [show, setShow] = useState(false)
+  useEffect(() => {
+    const look = () => setShow(scrollY < 40)
+    look()
+    addEventListener('scroll', look, { passive: true })
+    return () => removeEventListener('scroll', look)
+  }, [])
+  const go = () => scrollBy({ top: innerHeight * .85, behavior: prefersStill() || paused ? 'instant' : 'smooth' })
+  return <button className={`cue${show ? ' on' : ''}${paused || covered ? ' held' : ''}`} type="button" aria-label="Scroll down" onClick={go}>Scroll<i aria-hidden="true" /></button>
 }
 
 export function TopBar() {

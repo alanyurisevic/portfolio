@@ -67,7 +67,7 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
     const st = s.current, root = document.documentElement, box = stage.current!
     const find = (k: string, q: string) => { st.el[k] = box.querySelector<HTMLElement>(q)! }
     find('head', '.own-title'); find('film', '.earth'); find('sky', '.sky'); find('rim', '.rim'); find('land', '.land')
-    find('room', '.poll-world .phones-room'); find('mid', '.phones .mid'); find('hand', '.phones .hand')
+    find('room', '.poll-world .phones-room'); find('mid', '.phones .mid'); find('hand', '.phones .hand'); find('phones', '.phones')
     find('film-copy', '.film-world'); find('wipe-copy', '.wipe-world'); find('poll-copy', '.poll-world')
     const measure = () => {
       const fly = root.classList.contains('fly'), { el } = st
@@ -84,6 +84,12 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
       st.oy = o.top - b.top + (.06 + .8325 - .2656) * fs
       st.rx = O.rx * fs; st.ry = O.ry * fs
       st.big = Math.hypot(st.w, st.h) / 2 * 1.12 / st.rx
+      // Phones above the words: they get the room left over the title, and no more.
+      const words = el['poll-copy'].lastElementChild as HTMLElement, title = words.firstElementChild as HTMLElement
+      if (words.offsetWidth > st.w * .9) {
+        const room = words.offsetTop + title.offsetTop - parseFloat(getComputedStyle(el.phones).paddingTop) - 22
+        el.phones.style.setProperty('--w', Math.max(90, Math.min(st.w * .44, st.h * .235, room / 2.34)).toFixed(1) + 'px')
+      } else el.phones.style.removeProperty('--w')
       let x = 0, y = 0, e: HTMLElement | null = el.mid
       while (e && e !== box) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent as HTMLElement | null }
       st.phone = { x, y, w: el.mid.offsetWidth, h: el.mid.offsetHeight }

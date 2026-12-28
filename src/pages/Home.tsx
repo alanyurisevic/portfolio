@@ -2,7 +2,7 @@ import { Clients } from '../components/Clients'
 import { Experience } from '../components/Experience'
 import { Intro } from '../components/Intro'
 import { ProjectModal, useProjectModal } from '../components/ProjectModal'
-import { Footer } from '../components/Shell'
+import { Footer, ScrollCue } from '../components/Shell'
 import { Split } from '../components/Text'
 import { Worlds } from '../components/Worlds'
 
@@ -20,6 +20,7 @@ export function Home() {
         <Worlds onOpen={open} />
         <Experience />
       </main>
+      <ScrollCue />
       <Footer />
       <ProjectModal project={project} onOpen={open} />
     </>
