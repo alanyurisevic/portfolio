@@ -1,0 +1,41 @@
+# Portfolio
+
+Alan Yurisevic's portfolio: a home page and one page per project. On the home page a project opens in a modal; its page is the same content at its own address.
+
+React 18, TypeScript and Vite. The build writes every page out as finished HTML, then React takes over in the browser. No animation library.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `bun install` | Installs packages |
+| `bun run dev` | Dev server on http://localhost:5190 |
+| `bun run check` | Unit tests, type check and full build |
+| `bun run preview` | Serves the built site on http://localhost:5191 |
+
+## Where things are
+
+| To change | Edit |
+|---|---|
+| Email, LinkedIn, intro text, footer note | `src/content/site.ts` |
+| Projects and their pages | `src/content/projects.ts` |
+| Work experience | `src/content/experience.ts` |
+| Client work on the home page | `src/content/clients.ts` |
+| Colours, type, spacing | top of `src/styles.css` |
+| Motion helpers | `src/lib/motion.ts` |
+
+The home page sections are in `src/pages/Home.tsx`: the opening (`Intro`), client work (`Clients`), the scroll flight through the personal projects (`Worlds`, `Phones`) and work experience (`Experience`). Images and films are in `public/media/`.
+
+Every moving part stops with the pause button, and visitors who ask for reduced motion get a still version.
+
+## Deploying on Vercel
+
+`vercel.json` holds everything Vercel needs: it installs with Bun, runs `bun run build` and serves `dist/`, with security headers and caching. Import the repo once in Vercel; after that every push to `main` deploys. Commits must carry the personal email, or Vercel blocks the deploy.
+
+## Before launch
+
+- The site is hidden from search engines in three places: the robots line in `index.html`, `public/robots.txt`, and `X-Robots-Tag` in `vercel.json`.
+
+## Credits
+
+Onest is under the SIL Open Font License (`public/media/onest-licence.txt`). NASA imagery and city photographs seen in the Globe Journey pictures are credited on that project's page.

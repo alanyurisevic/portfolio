@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.ssr/
+.DS_Store
+*.local
+.vercel/
+# planning notes, kept on this machine
+PLANS/
