@@ -292,11 +292,13 @@ button.choice:active{transform:scale(.97)}
   .jobs-side{grid-column:1/6;position:sticky;top:clamp(40px,14vh,150px)}
   .jobs .title{font-size:clamp(46px,6.4vw,140px)}
   .year{font-size:min(14.5vw,36vh);margin:.06em 0 0 -.04em}
+  .jobs .get{margin-top:clamp(16px,3vh,36px)}
   .jobs ol{grid-column:6/-1}
 }
 
 /* narrow: heading and year share one slim row that stays at the top */
 @media(max-width:999.9px){
+  .jobs .get{display:none} /* the same button is just below, under Say hello */
   .jobs-side{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
   .jobs .title,.year{font-size:clamp(33px,10.4vw,84px)}
 }

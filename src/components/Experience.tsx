@@ -1,7 +1,8 @@
 import { type CSSProperties, useRef } from 'react'
 import { jobs } from '../content/experience'
+import { site } from '../content/site'
 import { clamp, isPaused, span, useFrame } from '../lib/motion'
-import { Reveal, Split } from './Text'
+import { Button, Reveal, Split } from './Text'
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].join('\n')
 const PLACES = [1000, 100, 10, 1]
@@ -40,6 +41,7 @@ export function Experience() {
       <div className="jobs-side">
         <Split className="title" id="jobs-h" text="Experience" />
         <div className="year" ref={year} aria-hidden="true">{PLACES.map(p => <span key={p}><span>{DIGITS}</span></span>)}</div>
+        {site.resume && <div className="get"><Button href={site.resume} label="Download my resume" soft download /></div>}
       </div>
       <ol ref={list}>
         {jobs.map(j => (

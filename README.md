@@ -18,6 +18,7 @@ React 18, TypeScript and Vite. The build writes every page out as finished HTML,
 | To change | Edit |
 |---|---|
 | Email, LinkedIn, intro text, footer note | `src/content/site.ts` |
+| Resume download | replace `public/Alan-Yurisevic-Resume.pdf` |
 | Projects and their pages | `src/content/projects.ts` |
 | Work experience | `src/content/experience.ts` |
 | Client work on the home page | `src/content/clients.ts` |

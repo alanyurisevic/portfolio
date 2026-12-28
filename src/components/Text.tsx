@@ -33,11 +33,11 @@ export function Figure({ n, label }: { n: number; label: string }) {
 }
 
 /** A plain link. Links to other sites open in a new tab, and screen readers are told so. */
-export function Link({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+export function Link({ href, className, download, children }: { href: string; className?: string; download?: boolean; children: ReactNode }) {
   const away = /^https?:/.test(href)
-  return <a href={href} className={className} {...(away && { target: '_blank', rel: 'noopener' })}>{children}{away && <span className="sr"> (opens in a new tab)</span>}</a>
+  return <a href={href} className={className} download={download} {...(away && { target: '_blank', rel: 'noopener' })}>{children}{away && <span className="sr"> (opens in a new tab)</span>}</a>
 }
 
-export function Button({ href, label, soft }: { href: string; label: string; soft?: boolean }) {
-  return <Link className={soft ? 'btn soft' : 'btn'} href={href}><span className="roll" data-t={label}>{label}</span></Link>
+export function Button({ href, label, soft, download }: { href: string; label: string; soft?: boolean; download?: boolean }) {
+  return <Link className={soft ? 'btn soft' : 'btn'} href={href} download={download}><span className="roll" data-t={label}>{label}</span></Link>
 }

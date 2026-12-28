@@ -6,6 +6,7 @@ export const site = {
   email: 'alanyurisevic@gmail.com',
   github: 'https://github.com/alanyurisevic',
   linkedin: 'https://www.linkedin.com/in/alan-yurisevic/',
+  resume: '/Alan-Yurisevic-Resume.pdf',
   about: 'I work at a creative agency. Between client projects I build things of my own.',
 }
 

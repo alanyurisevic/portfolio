@@ -22,6 +22,7 @@ export function Footer() {
           <Button href={`mailto:${site.email}`} label="Email me" />
           <Button href={site.github} label="GitHub" soft />
           {site.linkedin && <Button href={site.linkedin} label="LinkedIn" soft />}
+          {site.resume && <Button href={site.resume} label="Resume (PDF)" soft download />}
         </Reveal>
         <div className="colophon">
           <h3>How this site was built</h3>
