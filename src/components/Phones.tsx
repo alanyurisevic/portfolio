@@ -1,5 +1,5 @@
 import { type CSSProperties, useRef, useState } from 'react'
-import { isPaused, useFrame, useOnScreen } from '../lib/motion'
+import { gsap, isPaused, useLoop } from '../lib/motion'
 
 const OPTIONS = [['Tacos', 4], ['Ramen', 3], ['Pizza', 1], ['Salad bar', 0]] as const
 const pack = (n: number) => `${n} ${n === 1 ? 'vote' : 'votes'}`
@@ -35,25 +35,28 @@ function Phone({ at, mine, votes, onVote }: { at: string; mine: number; votes: n
 /** Three phones in one room. Vote on the middle one and the other two follow. */
 export function Phones() {
   const [mine, setMine] = useState(-1), [said, setSaid] = useState(''), [ring, setRing] = useState(0)
-  const [ref, on] = useOnScreen<HTMLDivElement>(), s = useRef({ t: 0, x: 0, y: 0 })
+  const ref = useRef<HTMLDivElement>(null), lean = useRef<((x: number, y: number) => void) | null>(null)
   const votes = OPTIONS.map(([, n], i) => n + (i === mine ? 1 : 0))
   const vote = (i: number) => { setMine(mine === i ? -1 : i); setRing(ring + 1); setSaid(mine === i ? 'Vote removed' : `You voted for ${OPTIONS[i][0]}`) }
-  const pointer = useRef({ x: 0, y: 0 })
-  useFrame((_, dt) => {
-    const st = s.current
-    if (!on.current || !ref.current || isPaused()) return
-    st.t += dt
-    const k = 1 - Math.exp(-dt / 180)
-    st.x += (pointer.current.x - st.x) * k
-    st.y += (pointer.current.y - st.y) * k
-    ref.current.style.setProperty('--rx', (-st.y * 10 + Math.sin(st.t / 1900) * 2).toFixed(2) + 'deg')
-    ref.current.style.setProperty('--ry', (st.x * 16 + Math.sin(st.t / 2600) * 3).toFixed(2) + 'deg')
-    ref.current.style.setProperty('--bob', Math.sin(st.t / 1500).toFixed(3))
+  // Three slow sways that never line up, plus a lean towards the pointer.
+  useLoop(ref, el => {
+    const v = { x: 0, y: 0, tilt: 0, turn: 0, bob: 0 }
+    const sway = (key: 'tilt' | 'turn' | 'bob', to: number, half: number) => gsap.timeline()
+      .to(v, { [key]: to, duration: half / 2, ease: 'sine.out' })
+      .to(v, { [key]: -to, duration: half, ease: 'sine.inOut', repeat: -1, yoyo: true })
+    const x = gsap.quickTo(v, 'x', { duration: .7, ease: 'power3' }), y = gsap.quickTo(v, 'y', { duration: .7, ease: 'power3' })
+    lean.current = (a, b) => { if (!isPaused()) { x(a); y(b) } }
+    const draw = () => {
+      el.style.setProperty('--rx', (v.tilt - v.y * 10).toFixed(2) + 'deg')
+      el.style.setProperty('--ry', (v.turn + v.x * 16).toFixed(2) + 'deg')
+      el.style.setProperty('--bob', v.bob.toFixed(3))
+    }
+    return [sway('tilt', 2, 5.97), sway('turn', 3, 8.17), sway('bob', 1, 4.71), gsap.to({}, { duration: 1, repeat: -1, onUpdate: draw })]
   })
   return (
     <div className="phones" ref={ref}
-      onPointerMove={e => { if (e.pointerType === 'mouse') { const b = e.currentTarget.getBoundingClientRect(); pointer.current = { x: (e.clientX - b.left) / b.width - .5, y: (e.clientY - b.top) / b.height - .5 } } }}
-      onPointerLeave={() => { pointer.current = { x: 0, y: 0 } }}>
+      onPointerMove={e => { if (e.pointerType === 'mouse') { const b = e.currentTarget.getBoundingClientRect(); lean.current?.((e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5) } }}
+      onPointerLeave={() => lean.current?.(0, 0)}>
       {ring > 0 && <span className="ring" key={ring} aria-hidden="true" />}
       <div className="hand">
         <Phone at="left" mine={-1} votes={votes} />

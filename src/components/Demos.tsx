@@ -1,27 +1,32 @@
-import { type PointerEvent, useRef } from 'react'
-import { clamp, isPaused, mix, soft, span, useFrame, useOnScreen } from '../lib/motion'
+import { type PointerEvent, useEffect, useRef } from 'react'
+import { clamp, gsap, prefersStill, soft, useLoop } from '../lib/motion'
 import { Reveal } from './Text'
 import { GlobeVideo } from './Video'
 
 /** Grows to full width as it scrolls up into view. */
 export function Film() {
   const ref = useRef<HTMLDivElement>(null)
-  useFrame(() => {
-    const el = ref.current
-    if (!el) return
-    const { top, bottom } = el.getBoundingClientRect()
-    if (top < innerHeight * 1.5 && bottom > -100) el.style.setProperty('--s', mix(.72, 1, soft(span(innerHeight - top, 0, innerHeight * .75))).toFixed(4))
-  })
+  useEffect(() => {
+    const el = ref.current!
+    if (prefersStill()) return
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el, { '--s': .72 }, { '--s': 1, ease: soft, scrollTrigger: { trigger: el, scroller: el.closest('.sheet') ?? window, start: 'top bottom', end: 'top 25%', scrub: true } })
+    })
+    return () => ctx.revert()
+  }, [])
   return <div className="film" ref={ref}><GlobeVideo label="Scrolling through Globe Journey, from sunrise over the Earth to one idea spreading between cities" /></div>
 }
 
 /** Two worlds, one divider. It sweeps by itself until the visitor takes it. */
 export function Wipe() {
-  const [ref, on] = useOnScreen<HTMLDivElement>(), range = useRef<HTMLInputElement>(null)
-  const s = useRef({ taken: false, t: 0 })
-  const set = (v: number) => ref.current?.style.setProperty('--x', v.toFixed(2) + '%')
-  useFrame((_, dt) => { if (on.current && !s.current.taken && !isPaused()) { s.current.t += dt; set(50 + Math.sin(s.current.t / 1500) * 28) } })
-  const take = (v: number) => { s.current.taken = true; set(v) }
+  const ref = useRef<HTMLDivElement>(null), range = useRef<HTMLInputElement>(null)
+  const sweep = useLoop(ref, el => [gsap.timeline()
+    .fromTo(el, { '--x': '50%' }, { '--x': '78%', duration: 2.35, ease: 'sine.out' })
+    .to(el, { '--x': '22%', duration: 4.7, ease: 'sine.inOut', repeat: -1, yoyo: true })])
+  const take = (v: number) => {
+    sweep.current.splice(0).forEach(a => a.kill())
+    ref.current?.style.setProperty('--x', v.toFixed(2) + '%')
+  }
   const hover = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return
     const b = e.currentTarget.getBoundingClientRect(), v = clamp((e.clientX - b.left) / b.width) * 100

@@ -1,7 +1,7 @@
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import { nextOf, pathOf, type Project, projects } from '../content/projects'
 import { site } from '../content/site'
-import { InModal, prefersStill, setCovered } from '../lib/motion'
+import { InModal, prefersStill, ScrollTrigger, setCovered } from '../lib/motion'
 import { ProjectBody } from './ProjectBody'
 import { PauseButton } from './Shell'
 
@@ -49,6 +49,8 @@ export function ProjectModal({ project, onOpen }: { project: Project | null; onO
         // The page loses its scrollbar while the modal is open; this keeps its width the same.
         document.documentElement.style.setProperty('--bar', `${innerWidth - document.documentElement.clientWidth}px`)
         d.showModal()
+        // GSAP measured the content while the modal was still closed, so it measures again.
+        ScrollTrigger.getAll().forEach(t => { if (t.scroller === sheet.current) t.refresh() })
       }
       void d.offsetWidth // lets the fade start from nothing
       d.classList.add('is-in')

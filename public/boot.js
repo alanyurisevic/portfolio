@@ -3,6 +3,13 @@
 (() => {
   const root = document.documentElement
   root.classList.add('js')
+  // The dark mode choice, before anything is drawn.
+  try {
+    if (localStorage.getItem('theme') === 'dark') {
+      root.dataset.theme = 'dark'
+      document.querySelector('meta[name=theme-color]').content = '#0f1513'
+    }
+  } catch {}
   const room = matchMedia('(min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 23/20) and (prefers-reduced-motion: no-preference)')
   const set = () => root.classList.toggle('pin', room.matches)
   set()

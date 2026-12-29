@@ -1,28 +1,36 @@
-import { type CSSProperties, type FocusEvent, useRef } from 'react'
+import { type CSSProperties, type FocusEvent, useEffect, useRef } from 'react'
 import { clients } from '../content/clients'
-import { clamp, isPaused, useFrame } from '../lib/motion'
+import { gsap, usePaused, useRoot } from '../lib/motion'
 import { Link, Split } from './Text'
 import { Clip } from './Video'
 
 /** One panel per client. On roomy screens each slides up over the last, which sinks back a little. */
 export function Clients() {
-  const list = useRef<HTMLUListElement>(null)
-  useFrame(() => {
-    const ul = list.current
-    if (!ul || isPaused()) return
-    const box = ul.getBoundingClientRect()
-    if (box.top > innerHeight || box.bottom < -100) return
-    const pin = document.documentElement.classList.contains('pin')
-    const items = [...ul.children] as HTMLElement[], tops = items.map(li => li.getBoundingClientRect().top)
-    items.forEach((li, i) => {
-      const cover = !pin || i === items.length - 1 ? 0 : 1 - clamp((tops[i + 1] - tops[i]) / li.offsetHeight)
-      li.style.setProperty('--back', cover.toFixed(3))
-      // A clip hidden under the next panel stops, and carries on when it is uncovered.
-      const film = li.querySelector('video'), hidden = cover > .95
-      if (film && hidden && !film.paused) { film.pause(); li.dataset.hidden = '' }
-      if (film && !hidden && 'hidden' in li.dataset) { delete li.dataset.hidden; film.play().catch(() => {}) }
-    })
-  })
+  const list = useRef<HTMLUListElement>(null), pin = useRoot('pin'), paused = usePaused()
+  useEffect(() => {
+    if (!pin || paused) return
+    const ul = list.current!, items = [...ul.children] as HTMLElement[]
+    // The panels are sticky, so positions come from where each would sit in the plain list.
+    const stop = (i: number) => parseFloat(getComputedStyle(items[i]).top), tall = () => items[0].offsetHeight
+    const place = (i: number) => ul.getBoundingClientRect().top + scrollY + i * (tall() + parseFloat(getComputedStyle(ul).rowGap))
+    const ctx = gsap.context(() => items.slice(0, -1).forEach((li, i) => {
+      const film = li.querySelector('video')
+      gsap.fromTo(li, { '--back': 0 }, {
+        '--back': () => 1 - (stop(i + 1) - stop(i)) / tall(), ease: 'none',
+        scrollTrigger: {
+          start: () => place(i + 1) - stop(i) - tall(), end: () => place(i + 1) - stop(i + 1), scrub: true, invalidateOnRefresh: true,
+          // A clip hidden under the next panel stops, and carries on when it is uncovered.
+          onUpdate: self => {
+            const hidden = self.progress > .95
+            if (film && hidden && !film.paused) { film.pause(); li.dataset.hidden = '' }
+            if (film && !hidden && 'hidden' in li.dataset) { delete li.dataset.hidden; film.play().catch(() => {}) }
+          },
+        },
+      })
+    }))
+    // Pausing leaves the panels as they are.
+    return () => document.documentElement.classList.contains('pin') ? ctx.kill() : ctx.revert()
+  }, [pin, paused])
   // A stuck panel can hold keyboard focus while hidden under the next one, so bring it back to the front.
   const show = (e: FocusEvent<HTMLLIElement>) => {
     const ul = list.current, li = e.currentTarget

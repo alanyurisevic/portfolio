@@ -1,16 +1,31 @@
-import type { CSSProperties, ReactNode } from 'react'
-import { useSeen } from '../lib/motion'
+import { createContext, type ReactNode, useContext, useEffect, useRef } from 'react'
+import { gsap, LAND, prefersStill, useSeen } from '../lib/motion'
+
+/** False while a scene keeps its words back, even though they are on screen. */
+export const Cue = createContext(true)
+
+/** Plays a GSAP tween once the element has been seen, and back again if its scene ends. */
+function useEntrance<T extends HTMLElement>(build: (el: T) => gsap.core.Tween) {
+  const [ref, seen] = useSeen<T>(), on = useContext(Cue) && seen, tween = useRef<gsap.core.Tween>()
+  useEffect(() => {
+    if (prefersStill()) return
+    const ctx = gsap.context(() => { tween.current = build(ref.current!) })
+    return () => ctx.revert()
+  }, [])
+  useEffect(() => { if (on) tween.current?.play(); else tween.current?.reverse() }, [on])
+  return ref
+}
 
 /** A heading whose letters rise out of their own masks, one after another. The real text is there once, whole; the letters are drawn by the styles. */
 export function Split({ as: Tag = 'h2', text, className, id }: { as?: 'h1' | 'h2' | 'h3'; text: string; className: string; id?: string }) {
-  const [ref, seen] = useSeen<HTMLHeadingElement>()
-  let i = 0
+  // y: 0 clears the hidden start the styles give the letters before scripts run.
+  const ref = useEntrance<HTMLHeadingElement>(el => gsap.fromTo(el.querySelectorAll('.ch>i'), { y: 0, yPercent: 125 }, { y: 0, yPercent: 0, duration: .95, ease: LAND, stagger: .032, paused: true }))
   return (
-    <Tag ref={ref} id={id} className={`${className}${seen ? ' is-in' : ''}`}>
+    <Tag ref={ref} id={id} className={className}>
       <span className="sr">{text}</span>
       {text.split(' ').flatMap((w, n) => [
         n ? <span key={`s${n}`} aria-hidden="true"> </span> : null,
-        <span key={n} className="word" aria-hidden="true">{[...w].map((c, k) => <span key={k} className="ch" style={{ '--i': i++ } as CSSProperties}><i data-c={c} /></span>)}</span>,
+        <span key={n} className="word" aria-hidden="true">{[...w].map((c, k) => <span key={k} className="ch"><i data-c={c} /></span>)}</span>,
       ])}
     </Tag>
   )
@@ -23,12 +38,13 @@ export function Reveal({ as: Tag = 'div', className = '', children }: { as?: 'di
 
 /** A figure whose digits roll round once and stop on the number. */
 export function Figure({ n, label }: { n: number; label: string }) {
-  const [ref, seen] = useSeen<HTMLElement>()
+  // The column holds eleven lines and stops on the last.
+  const ref = useEntrance<HTMLElement>(el => gsap.fromTo(el.querySelector('.odo>span'), { yPercent: 0 }, { yPercent: -1000 / 11, duration: 1.5, ease: LAND, paused: true }))
   const column = Array.from({ length: 11 }, (_, k) => (n + k) % 10).join('\n')
   return (
     <div>
       <dt>{label}</dt>
-      <dd ref={ref} className={seen ? 'is-in' : ''}><span className="sr">{n}</span><span className="odo" aria-hidden="true"><span>{column}</span></span></dd>
+      <dd ref={ref}><span className="sr">{n}</span><span className="odo" aria-hidden="true"><span>{column}</span></span></dd>
     </div>
   )
 }

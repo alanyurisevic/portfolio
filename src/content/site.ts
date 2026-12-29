@@ -3,7 +3,7 @@ export const site = {
   name: 'Alan Yurisevic',
   url: 'https://www.alanyurisevic.dev',
   role: 'Front-end developer',
-  lede: 'Front-end developer. I turn Figma designs into working websites.',
+  lede: 'Front-end developer with 15+ years building accessible, responsive websites.',
   email: 'alanyurisevic@gmail.com',
   github: 'https://github.com/alanyurisevic',
   linkedin: 'https://www.linkedin.com/in/alan-yurisevic/',
@@ -13,7 +13,6 @@ export const site = {
 
 
 export const colophon = [
-  'React, TypeScript and Vite, with every page written out as HTML when the site is built.',
-  'The animations are plain JavaScript and CSS, with no animation library.',
-  'Coded with Claude Code. The typeface is Onest.',
+  'Built with React, TypeScript and Vite, and animated with GSAP and ScrollTrigger.',
+  'Coded with Claude Code. Set in Space Grotesk.',
 ]

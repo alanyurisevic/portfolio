@@ -2,7 +2,7 @@
 
 Alan Yurisevic's portfolio: a home page and one page per project. On the home page a project opens in a modal; its page is the same content at its own address.
 
-React 18, TypeScript and Vite. The build writes every page out as finished HTML, then React takes over in the browser. No animation library.
+React 18, TypeScript and Vite. The build writes every page out as finished HTML, then React takes over in the browser. GSAP and ScrollTrigger run the animations; hovers, simple fades and the modal are CSS.
 
 ## Commands
 
@@ -27,6 +27,10 @@ React 18, TypeScript and Vite. The build writes every page out as finished HTML,
 
 The home page sections are in `src/pages/Home.tsx`: the opening (`Intro`), client work (`Clients`), the scroll flight through the personal projects (`Worlds`, `Phones`) and work experience (`Experience`). Images and films are in `public/media/`.
 
+The default palette is Vermilion; the switch above the pause button changes to the dark palette, Midnight, and the browser remembers it. Both are at the top of `src/styles.css`.
+
+`bun run dev` can show a panel for trying other colors and fonts: add `?look` to the address. It is never part of a build.
+
 Every moving part stops with the pause button, and visitors who ask for reduced motion get a still version.
 
 ## Deploying on Vercel
@@ -39,4 +43,4 @@ The site is open to search engines and AI search. The build writes `sitemap.xml`
 
 ## Credits
 
-Onest is under the SIL Open Font License (`public/media/onest-licence.txt`). NASA imagery and city photographs seen in the Globe Journey pictures are credited on that project's page.
+Space Grotesk is under the SIL Open Font License (`public/media/space-grotesk-licence.txt`). NASA imagery and city photographs seen in the Globe Journey pictures are credited on that project's page.

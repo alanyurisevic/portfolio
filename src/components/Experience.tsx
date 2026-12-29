@@ -1,7 +1,7 @@
-import { type CSSProperties, useRef } from 'react'
+import { type CSSProperties, useEffect, useRef } from 'react'
 import { jobs } from '../content/experience'
 import { site } from '../content/site'
-import { clamp, isPaused, span, useFrame } from '../lib/motion'
+import { clamp, gsap, isPaused, prefersStill, ScrollTrigger, span } from '../lib/motion'
 import { Button, Reveal, Split } from './Text'
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].join('\n')
@@ -11,31 +11,27 @@ const yearOf = (d: string) => Number(d.slice(-4)) || new Date().getFullYear() //
 /** Jobs, newest first. As you scroll, the line fills in, the job you have reached lights up and the big year rolls back to it. */
 export function Experience() {
   const list = useRef<HTMLOListElement>(null), year = useRef<HTMLDivElement>(null)
-  const shown = useRef(0)
-  useFrame((_, dt) => {
-    const ol = list.current, dial = year.current
-    if (!ol || !dial) return
-    const { top, height } = ol.getBoundingClientRect(), mark = innerHeight * .55
-    if (top > innerHeight || top + height < -100) return
-    ol.style.setProperty('--done', span(mark, top, top + height).toFixed(4))
-
-    const rows = [...ol.children].map(li => li.getBoundingClientRect())
-    const now = Math.max(0, rows.findLastIndex(r => r.top <= mark))
-    ;[...ol.children].forEach((li, i) => {
-      li.toggleAttribute('data-now', i === now)
-      li.toggleAttribute('data-past', i <= now && rows[i].top <= mark)
-    })
-
-    // Within a job the year runs from its end back to its start. Paused, it follows the scroll without rolling.
-    const from = yearOf(jobs[now].from), to = yearOf(jobs[now].to)
-    const goal = Math.round(to + (from - to) * span(mark, rows[now].top, rows[now].top + rows[now].height * .8))
-    const gap = goal - shown.current
-    shown.current = !shown.current || isPaused() || Math.abs(gap) < .004 ? goal : shown.current + gap * (1 - Math.exp(-dt / 150))
-    PLACES.forEach((p, i) => {
-      const turn = Math.floor(shown.current / p) % 10 + clamp(shown.current % p - (p - 1))
-      ;(dial.children[i].firstChild as HTMLElement).style.transform = `translateY(${(-turn).toFixed(3)}em)`
-    })
-  })
+  useEffect(() => {
+    if (prefersStill()) return
+    const ol = list.current!, dial = [...year.current!.children].map(e => e.firstChild as HTMLElement), shown = { year: 0 }
+    const draw = () => PLACES.forEach((p, i) => gsap.set(dial[i], { y: `${-(Math.floor(shown.year / p) % 10 + clamp(shown.year % p - (p - 1)))}em` }))
+    const follow = (self: ScrollTrigger) => {
+      const mark = innerHeight * .55, rows = [...ol.children].map(li => li.getBoundingClientRect())
+      const now = Math.max(0, rows.findLastIndex(r => r.top <= mark))
+      ;[...ol.children].forEach((li, i) => {
+        li.toggleAttribute('data-now', i === now)
+        li.toggleAttribute('data-past', i <= now && rows[i].top <= mark)
+      })
+      ol.style.setProperty('--done', self.progress.toFixed(4))
+      // Within a job the year runs from its end back to its start. Paused, it follows the scroll without rolling.
+      const from = yearOf(jobs[now].from), to = yearOf(jobs[now].to)
+      const goal = Math.round(to + (from - to) * span(mark, rows[now].top, rows[now].top + rows[now].height * .8))
+      if (!shown.year || isPaused()) { gsap.killTweensOf(shown); shown.year = goal; draw() }
+      else gsap.to(shown, { year: goal, duration: .6, ease: 'power3', overwrite: true, onUpdate: draw })
+    }
+    const ctx = gsap.context(() => { ScrollTrigger.create({ trigger: ol, start: 'top 55%', end: 'bottom 55%', onUpdate: follow, onRefresh: follow }) })
+    return () => { gsap.killTweensOf(shown); ctx.revert() }
+  }, [])
   return (
     <section className="jobs wrap" id="experience" aria-labelledby="jobs-h">
       <div className="jobs-side">

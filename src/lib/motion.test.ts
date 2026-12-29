@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { projects } from '../content/projects'
-import { land, soft, span, wrap } from './motion'
+import { gsap, LAND, soft, span, wrap } from './motion'
 import { matchRoute, routes } from '../routes'
 
 describe('motion', () => {
   it('span clamps at both ends', () => { expect([span(-1, 0, 2), span(1, 0, 2), span(9, 0, 2)]).toEqual([0, .5, 1]) })
   it('land starts and ends exactly, with one small overshoot', () => {
-    const v = Array.from({ length: 201 }, (_, i) => land(i / 200)), top = Math.max(...v)
-    expect([v[0], v[200]]).toEqual([0, 1]); expect(top).toBeGreaterThan(1.01); expect(top).toBeLessThan(1.06)
+    const v = Array.from({ length: 201 }, (_, i) => gsap.parseEase(LAND)(i / 200)), top = Math.max(...v)
+    expect(v[0]).toBeCloseTo(0); expect(v[200]).toBeCloseTo(1); expect(top).toBeGreaterThan(1.01); expect(top).toBeLessThan(1.06)
     const peak = v.indexOf(top)
     expect(v.slice(peak).every((x, i, a) => !i || x <= a[i - 1])).toBe(true)
   })

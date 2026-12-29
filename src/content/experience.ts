@@ -1,12 +1,12 @@
 export type Job = { role: string; company: string; from: string; to: string; note?: string; text: string[]; tools: string[] }
 
-// From Alan's resume, in its own words. The client sites he built at Avoq have their own section.
+// From Alan's resume, trimmed in places. The client sites he built at Avoq have their own section.
 export const jobs: Job[] = [
   {
     role: 'Drupal Developer', company: 'Avoq', from: 'Apr 2022', to: 'Present',
     note: 'Formerly Subject Matter. Six-month contract through Fortitude Systems, then hired full-time in October 2022.',
     text: [
-      'Build and maintain client sites in Drupal, WordPress and Webflow, turning Figma designs into accessible, responsive themes.',
+      'Build and maintain client sites in Drupal, WordPress and Webflow, turning designs into accessible, responsive themes.',
       'Building a reusable library of animated Drupal components with GSAP, with content editable through Paragraphs and support for reduced-motion settings.',
       'Brought AI agents into the team’s workflow for building, debugging and documentation, with review and testing for accuracy and accessibility.',
     ],
@@ -24,7 +24,7 @@ export const jobs: Job[] = [
     role: 'Front-End Developer', company: 'Robert Half Technology', from: 'Jun 2015', to: 'Feb 2016', note: 'Contract.',
     text: [
       'Built responsive components for an AngularJS digital classroom app, including HLS video streaming, interactive assessments and Chart.js data visualization.',
-      'Helped build most of The Great Courses Plus website from scratch from custom page designs, plus landing pages for The Great Courses.',
+      'Helped build most of The Great Courses Plus website from custom page designs, plus landing pages for The Great Courses.',
     ],
     tools: ['AngularJS', 'Chart.js', 'HLS video'],
   },
