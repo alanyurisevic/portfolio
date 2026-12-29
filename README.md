@@ -33,9 +33,9 @@ Every moving part stops with the pause button, and visitors who ask for reduced 
 
 `vercel.json` holds everything Vercel needs: it installs with Bun, runs `bun run build` and serves `dist/`, with security headers and caching. Import the repo once in Vercel; after that every push to `main` deploys. Commits must carry the personal email, or Vercel blocks the deploy.
 
-## Before launch
+## Search engines
 
-- The site is hidden from search engines in three places: the robots line in `index.html`, `public/robots.txt`, and `X-Robots-Tag` in `vercel.json`.
+The site is open to search engines and AI search. The build writes `sitemap.xml` and gives each page its main address, taken from `url` in `src/content/site.ts`; `public/robots.txt` names the same address.
 
 ## Credits
 

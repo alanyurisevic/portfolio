@@ -36,6 +36,7 @@ ul{list-style:none;padding:0}
 .ch{display:inline-block;overflow:clip;overflow-clip-margin:.02em;vertical-align:top;padding:.06em .035em .2em;margin:-.06em -.035em -.2em}
 .word{display:inline-block;white-space:nowrap}
 .ch>i{display:inline-block;font-style:normal}
+.ch>i::before{content:attr(data-c)}
 .js .ch>i{transform:translateY(125%);transition:transform .95s var(--land) calc(var(--i)*32ms)}
 .js .is-in .ch>i{transform:none}
 .js .reveal{opacity:0;translate:0 22px;transition:opacity .6s,translate .8s var(--out)}

@@ -1,6 +1,7 @@
 // Every fact about the site owner lives here. Empty strings are left off the page.
 export const site = {
   name: 'Alan Yurisevic',
+  url: 'https://www.alanyurisevic.dev',
   role: 'Front-end developer',
   lede: 'Front-end developer. I turn Figma designs into working websites.',
   email: 'alanyurisevic@gmail.com',
