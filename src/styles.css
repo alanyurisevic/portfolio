@@ -254,7 +254,9 @@ button.choice{position:relative}button.choice::before{content:"";position:absolu
 .client{font-weight:600;font-size:clamp(38px,6.4vw,64px);line-height:1;letter-spacing:-.036em}
 .what>span{display:block;max-width:26em}
 .what .when{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:none;margin-top:1.1em;font-weight:500}
-.when svg{width:1.7em;height:1.7em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--land)}
+.when .tags{margin-top:0}
+.when .tags>*{background:color-mix(in srgb,var(--on) 12%,transparent);color:inherit}
+.when svg{flex:none;width:1.7em;height:1.7em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--land)}
 .view{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:clamp(12px,1.3vw,26px);background:#0c1411}
 .view img,.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .7s var(--out)}
 /* a client site that does not work on phones: no link there, so no arrow (see usePhone) */
@@ -303,7 +305,7 @@ button.choice{position:relative}button.choice::before{content:"";position:absolu
 .jobs li div>p{margin-top:.7em}
 .jobs li .note{font-size:max(16px,.82em);margin-top:.3em}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tags li{padding:5px 14px;border-radius:99px;background:var(--soft);font-size:max(15px,.78em);font-weight:500;color:color-mix(in srgb,var(--accent) 86%,var(--ink));transition:background .3s calc(var(--i)*60ms),color .3s calc(var(--i)*60ms)}
+.tags>*{padding:5px 14px;border-radius:99px;background:var(--soft);font-size:max(15px,.78em);font-weight:500;color:color-mix(in srgb,var(--accent) 86%,var(--ink));transition:background .3s calc(var(--i)*60ms),color .3s calc(var(--i)*60ms)}
 .jobs ol>li>*{transition:opacity .25s}
 @media(hover:hover){.jobs ol:has(>li:hover)>li:not(:hover)::before{opacity:0}.jobs ol>li:hover::before{opacity:1}.jobs ol:has(>li:hover)>li:not(:hover)>*{opacity:.45}}
 @media(min-width:640px) and (max-width:999.9px),(min-width:1240px){.jobs ol>li{display:grid;grid-template-columns:11.5em 1fr;gap:0 16px}.jobs .dates{margin:.35em 0 0}}

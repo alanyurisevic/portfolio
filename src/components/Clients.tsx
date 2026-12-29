@@ -1,4 +1,4 @@
-import { type CSSProperties, type FocusEvent, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, type FocusEvent, Fragment, useEffect, useRef, useState } from 'react'
 import { clients } from '../content/clients'
 import { gsap, usePaused, useRoot } from '../lib/motion'
 import { Link, Split } from './Text'
@@ -59,7 +59,7 @@ export function Clients() {
               <Split as="h3" className="client" text={c.name} />
               <span className="what">
                 <span>{c.text}</span>
-                <span className="when">{c.tool}, {c.years}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></span>
+                <span className="when"><span className="tags" role="list" aria-label="Tools">{c.tools.map(t => <Fragment key={t}><span role="listitem">{t}</span>{' '}</Fragment>)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></span>
               </span>
             </span>
             <span className="view">
