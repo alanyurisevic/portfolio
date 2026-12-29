@@ -10,7 +10,7 @@ export const jobs: Job[] = [
       'Building a reusable library of animated Drupal components with GSAP, with content editable through Paragraphs and support for reduced-motion settings.',
       'Brought AI agents into the team’s workflow for building, debugging and documentation, with review and testing for accuracy and accessibility.',
     ],
-    tools: ['Drupal', 'WordPress', 'Webflow', 'GSAP', 'Figma'],
+    tools: ['Drupal', 'WordPress', 'Webflow', 'GSAP', 'Figma', 'AI-assisted development'],
   },
   {
     role: 'Front-End Developer', company: 'World Bank', from: 'Mar 2016', to: 'Apr 2022', note: 'Contract via Mindlance.',
@@ -23,10 +23,10 @@ export const jobs: Job[] = [
   {
     role: 'Front-End Developer', company: 'Robert Half Technology', from: 'Jun 2015', to: 'Feb 2016', note: 'Contract.',
     text: [
-      'Built responsive components for an AngularJS digital classroom app, including HLS video streaming, interactive assessments and Chart.js data visualization.',
+      'Built responsive components for an AngularJS digital classroom app, including interactive assessments and Chart.js data visualization.',
       'Helped build most of The Great Courses Plus website from custom page designs, plus landing pages for The Great Courses.',
     ],
-    tools: ['AngularJS', 'Chart.js', 'HLS video'],
+    tools: ['AngularJS', 'Chart.js'],
   },
   {
     role: 'Web Developer', company: 'Balance Interactive', from: 'Feb 2012', to: 'May 2015',
