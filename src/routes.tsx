@@ -8,7 +8,7 @@ import { ProjectPage } from './pages/ProjectPage'
 type Route = { path: string; title: string; description: string; el: ReactElement }
 
 export const routes: Route[] = [
-  { path: '/', title: `${site.name}, front-end developer`, description: site.lede, el: <Home /> },
+  { path: '/', title: `${site.name} | ${site.role}, ${site.area}`, description: site.lede, el: <Home /> },
   ...projects.map(p => ({ path: pathOf(p), title: `${p.title} | ${site.name}`, description: p.description, el: <ProjectPage project={p} next={nextOf(p)} /> })),
 ]
 export const notFound: Route = { path: '/404', title: `Page not found | ${site.name}`, description: 'This page does not exist.', el: <NotFound /> }

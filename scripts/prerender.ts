@@ -12,7 +12,7 @@ const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const { site } = await import(join(root, 'src/content/site.ts')) as typeof import('../src/content/site')
 const { jobs } = await import(join(root, 'src/content/experience.ts')) as typeof import('../src/content/experience')
 // Who the site is about, in the form search engines read. Only facts already on the page.
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: `${site.url}/`, jobTitle: site.role, sameAs: [site.github, site.linkedin], worksFor: { '@type': 'Organization', name: jobs[0].company } }
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: `${site.url}/`, jobTitle: site.role, homeLocation: { '@type': 'Place', name: site.area }, sameAs: [site.github, site.linkedin], worksFor: { '@type': 'Organization', name: jobs[0].company } }
 const image = domain ? [`<meta property="og:image" content="https://${domain}/og.jpg">`, '<meta name="twitter:card" content="summary_large_image">'] : []
 
 for (const p of pages) {
