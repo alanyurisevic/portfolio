@@ -255,6 +255,8 @@ button.choice{position:relative}button.choice::before{content:"";position:absolu
 .when svg{width:1.7em;height:1.7em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--land)}
 .view{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:clamp(12px,1.3vw,26px);background:#0c1411}
 .view img,.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .7s var(--out)}
+/* a client site that does not work on phones: no link there, so no arrow (see usePhone) */
+@media(max-width:899.9px),(max-height:500px){.no-phone{pointer-events:none}.no-phone .when svg{display:none}}
 @media(hover:hover){.panel:hover .when svg{transform:translate(.25em,-.25em)}.panel:hover .view>*{scale:1.02}}
 
 /* wide: words beside the picture. The height cap keeps the 1440px pictures sharp. */

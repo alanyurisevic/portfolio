@@ -1,12 +1,24 @@
-import { type CSSProperties, type FocusEvent, useEffect, useRef } from 'react'
+import { type CSSProperties, type FocusEvent, useEffect, useRef, useState } from 'react'
 import { clients } from '../content/clients'
 import { gsap, usePaused, useRoot } from '../lib/motion'
 import { Link, Split } from './Text'
 import { Clip } from './Video'
 
+/** True on phones, either way up. Matches the .no-phone rule in styles.css. */
+function usePhone() {
+  const [phone, setPhone] = useState(false)
+  useEffect(() => {
+    const q = matchMedia('(max-width:899.9px),(max-height:500px)'), look = () => setPhone(q.matches)
+    look()
+    q.addEventListener('change', look)
+    return () => q.removeEventListener('change', look)
+  }, [])
+  return phone
+}
+
 /** One panel per client. On roomy screens each slides up over the last, which sinks back a little. */
 export function Clients() {
-  const list = useRef<HTMLUListElement>(null), pin = useRoot('pin'), paused = usePaused()
+  const list = useRef<HTMLUListElement>(null), pin = useRoot('pin'), paused = usePaused(), phone = usePhone()
   useEffect(() => {
     if (!pin || paused) return
     const ul = list.current!, items = [...ul.children] as HTMLElement[]
@@ -42,7 +54,7 @@ export function Clients() {
     <ul className="stack" ref={list}>
       {clients.map((c, i) => (
         <li key={c.id} onFocus={show} style={{ '--n': i, '--ground': c.ground, '--on': c.ink } as CSSProperties}>
-          <Link href={c.live} className="panel">
+          <Link href={c.live} className={c.noPhoneLink ? 'panel no-phone' : 'panel'} off={c.noPhoneLink && phone}>
             <span className="words">
               <Split as="h3" className="client" text={c.name} />
               <span className="what">

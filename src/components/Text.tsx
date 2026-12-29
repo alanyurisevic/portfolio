@@ -50,9 +50,10 @@ export function Figure({ n, label }: { n: number; label: string }) {
 }
 
 /** A plain link. Links to other sites open in a new tab, and screen readers are told so. */
-export function Link({ href, className, download, children }: { href: string; className?: string; download?: boolean; children: ReactNode }) {
-  const away = /^https?:/.test(href)
-  return <a href={href} className={className} download={download} {...(away && { target: '_blank', rel: 'noopener' })}>{children}{away && <span className="sr"> (opens in a new tab)</span>}</a>
+/** `off` keeps the element but takes away the address, so it is no longer a link. */
+export function Link({ href, className, download, off, children }: { href: string; className?: string; download?: boolean; off?: boolean; children: ReactNode }) {
+  const away = !off && /^https?:/.test(href)
+  return <a href={off ? undefined : href} className={className} download={download} {...(away && { target: '_blank', rel: 'noopener' })}>{children}{away && <span className="sr"> (opens in a new tab)</span>}</a>
 }
 
 export function Button({ href, label, soft, download }: { href: string; label: string; soft?: boolean; download?: boolean }) {
