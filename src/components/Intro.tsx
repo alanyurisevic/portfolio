@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { site } from '../content/site'
 import { gsap, isPaused, LAND, ScrollTrigger, soft, useFrame, useRoot } from '../lib/motion'
 import { Button, Link, Split } from './Text'
@@ -13,18 +13,6 @@ const PIECES = [
   { id: 'vedp', from: spot(66, 38, 30, 4), to: spot(22, 29, 34, 3), depth: .9, ratio: .67 },
   { id: 'phone', from: spot(36, 28, 13, -6), to: spot(6, 26, 14, -5), depth: 1.3, ratio: 2.1 },
 ]
-
-function Clock() {
-  const [now, setNow] = useState('')
-  useEffect(() => {
-    const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })
-    const tick = () => setNow(f.format(new Date()))
-    tick()
-    const id = setInterval(tick, 10_000)
-    return () => clearInterval(id)
-  }, [])
-  return <p>Eastern Time <time>{now}</time></p>
-}
 
 export function Intro() {
   const intro = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null), top = useRef<HTMLElement>(null)
@@ -87,7 +75,6 @@ export function Intro() {
       <div className="stage"><div className="box" ref={box}>
         <section className="hero" aria-label="Introduction">
           <header className="bar" ref={top}>
-            <Clock />
             <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><Link href={site.github}>GitHub</Link></nav>
           </header>
           <div className="name" ref={name}><Split as="h1" className="name-text" text={site.name} /></div>
