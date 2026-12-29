@@ -39,6 +39,7 @@ export function Footer() {
   return (
     <>
       <footer className="close wrap">
+        <div className="hello">
         <Split className="huge" text="Say hello" />
         <Reveal className="btns">
           <Button href={`mailto:${site.email}`} label="Email me" />
@@ -46,6 +47,8 @@ export function Footer() {
           {site.linkedin && <Button href={site.linkedin} label="LinkedIn" soft />}
           {site.resume && <Button href={site.resume} label="Resume (PDF)" soft download />}
         </Reveal>
+        <Reveal className="portrait"><img src={site.portrait.src} alt={site.portrait.alt} width={site.portrait.w} height={site.portrait.h} loading="lazy" /></Reveal>
+        </div>
         <div className="colophon">
           <h3>How this site was built</h3>
           <div>{colophon.map(line => <p key={line}>{line}</p>)}<p><a href="/work/globe-journey/#credits">Photo and image credits</a></p></div>

@@ -397,6 +397,12 @@ html:not(.js) .mode{display:none}
 .next .wrap span{display:block;color:var(--mist-2);margin-bottom:.4em}
 .next strong{display:inline-block;font-weight:600;font-size:clamp(46px,8.2vw,190px);line-height:1.1;letter-spacing:-.042em;transition:transform .5s var(--land)}
 @media(hover:hover){.next:hover strong{transform:translateX(.2em)}}
+.hello{position:relative;padding-bottom:clamp(64px,7vw,130px)}
+.hello+.colophon{margin-top:0}
+/* stands on the line above "How this site was built" */
+.portrait{position:absolute;right:0;bottom:0;width:clamp(222px,21.8vw,520px);pointer-events:none}
+.portrait img{width:100%;height:auto}
+@media(max-width:1000px){.hello{padding-bottom:0}.portrait{position:static;width:min(62%,280px);margin:40px 0 0 auto}}
 .colophon{display:grid;grid-template-columns:repeat(12,1fr);gap:16px 24px;margin-top:clamp(64px,7vw,130px);border-top:1px solid var(--rule);padding-top:24px;font-size:16px;color:var(--grey)}
 .colophon h3{grid-column:1/7;color:var(--ink)}
 .colophon div{grid-column:7/-1;max-width:42em}

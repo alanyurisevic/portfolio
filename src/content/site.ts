@@ -8,6 +8,7 @@ export const site = {
   github: 'https://github.com/alanyurisevic',
   linkedin: 'https://www.linkedin.com/in/alan-yurisevic/',
   resume: '/Alan-Yurisevic-Resume.pdf',
+  portrait: { src: '/media/portrait.webp', alt: 'Pixel-art portrait of Alan Yurisevic', w: 1000, h: 1000 },
   about: 'I work at a creative agency. Between client projects I build things of my own.',
 }
 
