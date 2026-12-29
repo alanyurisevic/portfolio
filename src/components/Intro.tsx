@@ -89,7 +89,7 @@ export function Intro() {
           <div {...piece('phone')}><img src="/media/phone.webp" width={780} height={1688} alt="" /></div>
         </div>
         <section className="about" ref={about} aria-labelledby="about-h">
-          <h2 id="about-h">Most days I build client sites in <b>Drupal</b>, <b>WordPress</b> and <b>Webflow</b>.</h2>
+          <h2 id="about-h">I build websites and web apps, from <b>client sites</b> to <b>animated</b> and <b>3D</b> pages.</h2>
           <p>{site.about}</p>
         </section>
       </div></div>
