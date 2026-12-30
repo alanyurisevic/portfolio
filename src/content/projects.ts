@@ -3,7 +3,7 @@ export type Credit = { what: string; who: string; licence: string; href: string 
 export type Project = {
   slug: string; title: string; big: string; blurb: string; tools: string[]
   nums?: { n: number; label: string }[]
-  demo: 'film' | 'wipe' | 'poll'
+  demo: 'film' | 'wipe' | 'poll' | 'art'
   description: string
   what: string[]; how: { title: string; text: string }[]; problem: { title: string; text: string[] }
   shots: Shot[][]
@@ -95,6 +95,35 @@ export const projects: Project[] = [
     ] },
     shots: [[wide('vote', 'The host’s screen: a room code, eight voters and a live bar chart'), { src: '/media/phone.webp', alt: 'The same poll on a voter’s phone', w: 780, h: 1688 }]],
     code: 'https://github.com/alanyurisevic/group-voting',
+  },
+  {
+    slug: 'art-journal', title: 'Art Journal', demo: 'art',
+    big: 'A leather journal of watercolors, open on a painting table.',
+    blurb: 'Watercolor paintings in a 3D book, built with React and Three.js so the pages bend as they turn. Upload a photo of your own painting to add a page.',
+    tools: ['React', 'TypeScript', 'Three.js'],
+    description: 'A 3D watercolor journal built with React and Three.js, with pages that bend as they turn and room for your own paintings.',
+    what: [
+      'The site opens on a closed journal, seen from above on a painting table. Scroll, tap or press a key and the cover swings open. Every page holds a wildflower by Mary Vaux Walcott, with its name penciled in the corner.',
+      'A page picker jumps anywhere in the book, and any painting opens full screen. I first made the journal for a friend who had just started painting. This version uses paintings from the Smithsonian, free for anyone to use. The paper and the page turn are made in code.',
+      'You can add your own paintings too. Upload a photo and mark the corners of the sheet, and the journal straightens it, cleans up the paper and adds it as a new page. Your pictures stay in your browser and are never sent to a server.',
+    ],
+    how: [
+      { title: 'Far jumps riffle', text: 'Going one page on turns one leaf. Going further turns every leaf in between, all in about a second.' },
+      { title: 'It follows the shape of the screen', text: 'Wide screens show the open spread. On a phone the view moves in to one page at a time.' },
+      { title: 'It works without the 3D', text: 'Browsers without WebGL get a plain gallery of the paintings. With reduced motion on, pages change without animation.' },
+    ],
+    problem: { title: 'Clearing the paper without losing the paint', text: [
+      'My friend’s paintings arrived as phone photos, with shadows and a color cast on the paper. My first clean-up read the palest washes as paper too, and bleached them away.',
+      'Now the paper can be measured from the bare border of the sheet, with settings for each painting. The museum’s scans go through the same steps, and the result is blended onto the journal’s own paper so its grain shows through.',
+    ] },
+    shots: [[wide('journal-2', 'A page of violet flowers bending as it turns over, between red poppies and rose hips'), { src: '/media/journal-phone.webp', alt: 'One page at a time on a phone, showing two violet irises', w: 780, h: 1688 }], [wide('journal-1', 'The journal open at a pink wild rose and a branch of red rose hips')]],
+    live: 'https://watercolor-journal.vercel.app/', code: 'https://github.com/alanyurisevic/watercolor-journal',
+    credits: [
+      { what: 'Paintings by Mary Vaux Walcott', who: 'Smithsonian American Art Museum', licence: 'CC0', href: 'https://www.si.edu/openaccess' },
+      { what: 'The cloth, paints, brushes and flowers', who: 'Generated with Higgsfield', licence: 'made for this site', href: 'https://higgsfield.ai/' },
+      { what: 'Red leather', who: 'Poly Haven', licence: 'CC0', href: 'https://polyhaven.com/a/leather_red_02' },
+      { what: 'Art studio light', who: 'Poly Haven', licence: 'CC0', href: 'https://polyhaven.com/a/art_studio' },
+    ],
   },
 ]
 

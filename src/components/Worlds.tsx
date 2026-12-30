@@ -6,16 +6,20 @@ import { Phones } from './Phones'
 import { Cue, Figure, Split } from './Text'
 import { Clip } from './Video'
 
-// One flight through all three projects. Times are in screens scrolled since the stage was pinned.
-const END = 6.4
+// One flight through all four projects. Times are in screens scrolled since the stage was pinned.
+const END = 8.3
 const T = {
   zoom: [.12, 1.2], earth: [1.15, 1.4, 2.3, 2.45], blocks: [2.35, 3.05],
   pixel: [2.98, 3.2, 4.45, 4.6], lens: [2.95, 3.35], grow: [3.85, 4.45],
-  shrink: [4.55, 5.25], screenOn: [5.2, 5.4], fan: [5.2, 5.75], vote: [5.25, 5.5, END, END],
+  shrink: [4.55, 5.25], screenOn: [5.2, 5.4], fan: [5.2, 5.75], vote: [5.25, 5.5, 6.3, 6.45],
+  turn: [6.4, 7.35], art: [7.25, 7.5, END, END],
 } as const
-const SCENES = [['film', T.earth], ['wipe', T.pixel], ['poll', T.vote]] as const
+const SCENES = [['film', T.earth], ['wipe', T.pixel], ['poll', T.vote], ['art', T.art]] as const
 // The hole in Space Grotesk's letter o, in parts of the type size. Another font needs its own numbers, here and in measure().
 const O = { rx: .1395, ry: .157 }
+
+// Screens that get the upright film of the journal. The same shapes as the flight's narrow layout in styles.css.
+const UPRIGHT = '(max-width:800px),(max-aspect-ratio:11/10)'
 
 /** A circle made of square steps, as a clip-path. */
 function blockCircle(x: number, y: number, r: number, b: number) {
@@ -59,13 +63,13 @@ function World({ p, on, onOpen, children }: { p: Project; on: boolean; onOpen: (
 
 export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void }) {
   const run = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), blocks = useRef<HTMLCanvasElement>(null)
-  const [rest, setRest] = useState(false), [on, setOn] = useState(''), fly = useRoot('fly')
+  const [rest, setRest] = useState(false), [open, setOpen] = useState(false), [on, setOn] = useState(''), fly = useRoot('fly')
   const s = useRef({
     w: 0, h: 0, ox: 0, oy: 0, rx: 0, ry: 0, big: 1,
     phone: { x: 0, y: 0, w: 0, h: 0 }, t: 0, lx: 0, ly: 0, mouse: null as null | { x: number; y: number }, drawn: 0,
     el: {} as Record<string, HTMLElement>, trigger: null as null | ScrollTrigger,
     // How far each part of the flight has got. The timeline moves these; the frame below draws them.
-    v: { zoom: 0, mosaic: 0, lens: 0, grow: 0, shrink: 0, away: 0 },
+    v: { zoom: 0, mosaic: 0, lens: 0, grow: 0, shrink: 0, away: 0, turn: 0 },
   })
 
   useEffect(() => {
@@ -73,8 +77,8 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
     const st = s.current, box = stage.current!
     const find = (k: string, q: string) => { st.el[k] = box.querySelector<HTMLElement>(q)! }
     find('head', '.own-title'); find('film', '.earth'); find('sky', '.sky'); find('rim', '.rim'); find('land', '.land')
-    find('room', '.poll-world .phones-room'); find('mid', '.phones .mid'); find('hand', '.phones .hand'); find('phones', '.phones')
-    find('film-copy', '.film-world'); find('wipe-copy', '.wipe-world'); find('poll-copy', '.poll-world')
+    find('room', '.poll-world .phones-room'); find('mid', '.phones .mid'); find('hand', '.phones .hand'); find('phones', '.phones'); find('table', '.table')
+    find('film-copy', '.film-world'); find('wipe-copy', '.wipe-world'); find('poll-copy', '.poll-world'); find('art-copy', '.art-world')
     const measure = () => {
       const { el } = st
       st.w = box.offsetWidth; st.h = box.offsetHeight
@@ -103,7 +107,7 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
     const { v } = st, tl = gsap.timeline({ paused: true })
     const ctx = gsap.context(() => {
       const play = (key: keyof typeof v, [a, b]: readonly [number, number], ease: gsap.EaseFunction | string = 'none') => tl.fromTo(v, { [key]: 0 }, { [key]: 1, duration: b - a, ease }, a)
-      play('zoom', T.zoom); play('mosaic', T.blocks); play('lens', T.lens, soft); play('grow', T.grow); play('shrink', T.shrink, soft); play('away', T.screenOn)
+      play('zoom', T.zoom); play('mosaic', T.blocks); play('lens', T.lens, soft); play('grow', T.grow); play('shrink', T.shrink, soft); play('away', T.screenOn); play('turn', T.turn, 'sine.inOut')
       tl.fromTo(st.el.room, { '--fan': 0 }, { '--fan': 1, duration: T.fan[1] - T.fan[0], ease: soft }, T.fan[0])
       for (const [key, [a, b, c, d]] of SCENES) {
         const copy = st.el[key + '-copy'].lastElementChild
@@ -120,7 +124,7 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
     return () => {
       ro.disconnect(); ctx.revert(); st.trigger = null
       for (const e of [...Object.values(st.el), ...box.querySelectorAll<HTMLElement>('.earth video,.land img,.copy')]) e.removeAttribute('style')
-      setOn(''); setRest(false)
+      setOn(''); setRest(false); setOpen(false)
     }
   }, [fly])
 
@@ -179,7 +183,8 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
     }
 
     // That world shrinks until it is the screen of a phone.
-    show(el.room, full)
+    const { turn } = v
+    show(el.room, full && turn < 1)
     const land = el.land.firstElementChild as HTMLElement
     if (full) {
       const f = st.phone, e = f.w * .035, box = { l: (f.x + e) * shrink, t: (f.y + e) * shrink, r: (w - f.x - f.w + e) * shrink, b: (h - f.y - f.h + e) * shrink }
@@ -188,6 +193,13 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
       land.style.transform = `translate(${mix(0, f.x + f.w / 2 - w / 2, shrink)}px,${mix(0, f.y + f.h / 2 - h / 2, shrink)}px) scale(${small})`
       el.land.style.opacity = String(1 - away)
     } else { land.style.transform = 'none'; el.land.style.opacity = '1' }
+
+    // The vote turns over like a page. Its spine is the left edge, and the painting table lies underneath.
+    show(el.table, turn > 0)
+    el.room.style.transform = turn > 0 ? `perspective(${w * 2.4}px) rotateY(${-92 * turn}deg)` : 'none'
+    el.room.style.setProperty('--turn', turn.toFixed(3))
+    el.table.style.setProperty('--turn', turn.toFixed(3))
+    if (open !== turn > .8) setOpen(turn > .8)
 
     let lit = ''
     for (const [key] of SCENES) {
@@ -202,11 +214,11 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
   const reach = (e: FocusEvent) => {
     const st = s.current.trigger, i = [...stage.current!.querySelectorAll('.world')].findIndex(a => a.contains(e.target))
     if (!st || i < 0) return
-    const [a, b] = [[1.4, 2.3], [3.2, 4.45], [5.7, END]][i], h = s.current.h, p = (scrollY - st.start) / h
+    const [a, b] = [[1.4, 2.3], [3.2, 4.45], [5.7, 6.3], [7.6, END]][i], h = s.current.h, p = (scrollY - st.start) / h
     if (p < a || p > b) { scrollTo({ top: st.start + (i === 1 ? 3.5 : a + .1) * h, behavior: 'instant' }); st.update(); st.getTween()?.progress(1) }
   }
 
-  const [globe, pixel, vote] = projects
+  const [globe, pixel, vote, art] = projects
   return (
     <section className="dark own" id="projects" aria-labelledby="own-h">
       <div className="flight" ref={run}>
@@ -224,6 +236,12 @@ export function Worlds({ onOpen }: { onOpen: (e: MouseEvent, p: Project) => void
             <div className="land"><img src="/media/quest.webp" width={1440} height={900} loading="lazy" alt="" /></div>
           </World>
           <World p={vote} on={!fly || on === 'poll'} onOpen={onOpen}><div className="phones-room"><Phones /></div></World>
+          <World p={art} on={!fly || on === 'art'} onOpen={onOpen}>
+            <div className="table">
+              <picture><source srcSet="/media/table-tall.webp" media={UPRIGHT} width={720} height={1280} /><img src="/media/table.webp" width={1600} height={1000} loading="lazy" alt="A watercolour journal lying open on a painting table" /></picture>
+              <Clip src="/media/table" tall={UPRIGHT} w={1600} h={1000} rest={fly && !open} />
+            </div>
+          </World>
           <canvas className="blocks" ref={blocks} width={1} height={1} aria-hidden="true" />
         </div>
       </div>

@@ -133,7 +133,7 @@ html:not(.pin) .about p{max-width:36em}
 .wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
 .wipe:has(:focus-visible){outline:3px solid var(--glow);outline-offset:4px}
 /* ---- my own projects ----
-   Without .fly (reduced motion, very short screens, no scripts) this is three still panels. With it, one pinned flight. */
+   Without .fly (reduced motion, very short screens, no scripts) this is four still panels. With it, one pinned flight. */
 .dark.own{--coral:#f2694c;padding:0;overflow:clip}
 .own-title{padding:clamp(88px,11vw,200px) var(--pad) clamp(48px,6vw,110px)}
 .world{position:relative}
@@ -143,6 +143,8 @@ html:not(.pin) .about p{max-width:36em}
 .copy .side{grid-column:7/-1}
 .earth video{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .still{padding-inline:var(--pad)}
+.table{position:relative;aspect-ratio:16/10;overflow:hidden}
+.table img,.table video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sky,.rim,.land,.blocks{display:none}
 .poll-world{background:var(--coral);color:var(--coal)}
 .poll-world .side p{color:var(--coal)}
@@ -152,15 +154,20 @@ html:not(.pin) .about p{max-width:36em}
 .phones-room{padding-top:clamp(48px,6vw,110px)}
 .fly .poll-world .phones-room{padding:0}
 
-.fly .flight{height:740vh;height:740svh}
+.fly .flight{height:930vh;height:930svh}
 .fly .flight-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;isolation:isolate}
 .fly .own-title{position:absolute;z-index:1;left:0;right:0;top:50%;margin-top:-.5em;padding:0;text-align:center;font-size:min(11.6vw,30vh);line-height:1;visibility:hidden}
 .fly .world{position:static;background:none}
-.fly .earth,.fly .sky,.fly .rim,.fly .land,.fly .phones-room{display:block;position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.fly .earth,.fly .sky,.fly .rim,.fly .land,.fly .phones-room,.fly .table{display:block;position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
 .fly .earth{z-index:2;background:#06040e}
 .fly .earth video,.fly .land img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .fly .sky{z-index:2;object-fit:cover}
-.fly .phones-room{z-index:3;background:var(--coral)}
+.fly .phones-room{z-index:3;background:var(--coral);transform-origin:0 50%}
+.fly .phones-room::after,.fly .table::after{content:"";position:absolute;inset:0;pointer-events:none}
+.fly .phones-room::after{background:linear-gradient(90deg,rgb(70 14 6/.75),rgb(70 14 6/.25));opacity:var(--turn,0)}
+.fly .table{z-index:2;aspect-ratio:auto}
+.fly .table img,.fly .table video{object-position:100% 50%}
+.fly .table::after{background:#1c0f0a;opacity:calc((1 - var(--turn,0))*.6)}
 .fly .rim{z-index:4;background:#fff}
 .fly .land{z-index:5}
 .fly .sky,.fly .land img{image-rendering:pixelated}
@@ -185,6 +192,14 @@ html:not(.pin) .about p{max-width:36em}
 .fly .poll-world .title{font-size:min(8vw,17vh)}
 .fly .poll-world .side{grid-column:1/-1}
 .fly .poll-world .phones{--w:min(37vh,21vw);--fan:inherit;min-height:0;position:absolute;left:46%;right:0;top:0;bottom:0}
+/* the journal: a sheet of paper lying on the table */
+.fly .art-world .copy{--mist:#33181c;--mist-2:#5b4245;left:clamp(16px,2.4vw,64px);top:0;bottom:0;height:fit-content;margin-block:auto;width:min(36vw,760px);padding:clamp(22px,2.4vw,48px);gap:clamp(14px,2.6vh,34px);background:#fbf7ec;color:#33181c;border-radius:3px;box-shadow:0 1px 2px rgb(60 35 15/.4),0 22px 40px -12px rgb(60 35 15/.55)}
+.fly .art-world .title{font-size:min(5.4vw,12vh);color:#6a162a}
+.fly .art-world .side{grid-column:1/-1}
+.fly .art-world .made{color:#6a162a;font-weight:500}
+.dark .art-world :focus-visible{outline-color:#6a162a}
+/* squarer screens leave less table beside the journal, so the sheet is narrower */
+@media(min-width:801px) and (min-aspect-ratio:11/10) and (max-aspect-ratio:3/2){.fly .art-world .copy{width:30vw;padding:clamp(18px,2vw,36px)}.fly .art-world .title{font-size:4.5vw}.fly .art-world .copy .big{font-size:2vw}}
 /* laptops with little height: the figures give way to the words */
 @media(max-height:700px){.fly .copy .nums{display:none}}
 @media(max-width:800px),(max-aspect-ratio:11/10){
@@ -192,10 +207,12 @@ html:not(.pin) .about p{max-width:36em}
   .fly .copy .big{font-size:clamp(20px,3.2vw,32px)}
   .fly .copy,.fly .film-world .copy{padding:18vh var(--pad) max(28px,3vh);gap:14px 24px}
   .fly .film-world .title,.fly .film-world .side,.fly .film-world .nums{grid-column:1/-1;grid-row:auto}
-  .fly .copy .title,.fly .film-world .title,.fly .wipe-world .title,.fly .poll-world .title{font-size:clamp(min(44px,12.4vw),min(11.5vw,9vh),110px)}
+  .fly .copy .title,.fly .film-world .title,.fly .wipe-world .title,.fly .poll-world .title,.fly .art-world .title{font-size:clamp(min(44px,12.4vw),min(11.5vw,9vh),110px)}
   .fly .nums{order:3}.fly .nums dd{font-size:44px}.fly .side{order:2}
   .fly .copy .nums{display:none}
   .fly .wipe-world .copy{left:12px;right:12px;bottom:12px;width:auto;max-width:720px;padding:24px 24px 20px;padding-right:64px}
+  .fly .art-world .copy{left:12px;right:12px;top:auto;bottom:12px;margin-block:0;width:auto;max-width:720px;padding:22px 64px 18px 22px}
+  .fly .table img,.fly .table video{object-position:50% 0}
   .fly .poll-world .copy{top:auto;width:100%;gap:clamp(10px,2vh,24px);padding:0 var(--pad) max(16px,2.4vh)}
   .fly .poll-world .phones{--w:min(44vw,23.5vh);--w:min(44vw,23.5svh,(100svh - 350px)/2.2);left:0;place-items:start center;padding-top:max(18px,3.4vh)}
   .fly .copy .side>p:not(.big){font-size:max(16px,1.9vw)}

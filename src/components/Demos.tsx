@@ -1,10 +1,9 @@
-import { type PointerEvent, useEffect, useRef } from 'react'
+import { type PointerEvent, type ReactNode, useEffect, useRef } from 'react'
 import { clamp, gsap, prefersStill, soft, useLoop } from '../lib/motion'
 import { Reveal } from './Text'
-import { GlobeVideo } from './Video'
 
 /** Grows to full width as it scrolls up into view. */
-export function Film() {
+export function Film({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current!
@@ -14,7 +13,7 @@ export function Film() {
     })
     return () => ctx.revert()
   }, [])
-  return <div className="film" ref={ref}><GlobeVideo label="Scrolling through Globe Journey, from sunrise over the Earth to one idea spreading between cities" /></div>
+  return <div className="film" ref={ref}>{children}</div>
 }
 
 /** Two worlds, one divider. It sweeps by itself until the visitor takes it. */

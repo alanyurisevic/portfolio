@@ -38,13 +38,13 @@ export function Reveal({ as: Tag = 'div', className = '', children }: { as?: 'di
 
 /** A figure whose digits roll round once and stop on the number. */
 export function Figure({ n, label }: { n: number; label: string }) {
-  // The column holds eleven lines and stops on the last.
-  const ref = useEntrance<HTMLElement>(el => gsap.fromTo(el.querySelector('.odo>span'), { yPercent: 0 }, { yPercent: -1000 / 11, duration: 1.5, ease: LAND, paused: true }))
-  const column = Array.from({ length: 11 }, (_, k) => (n + k) % 10).join('\n')
+  // One column per digit. Each holds eleven lines and stops on the last.
+  const ref = useEntrance<HTMLElement>(el => gsap.fromTo(el.querySelectorAll('.odo>span'), { yPercent: 0 }, { yPercent: -1000 / 11, duration: 1.5, ease: LAND, stagger: .12, paused: true }))
+  const column = (d: number) => Array.from({ length: 11 }, (_, k) => (d + k) % 10).join('\n')
   return (
     <div>
       <dt>{label}</dt>
-      <dd ref={ref}><span className="sr">{n}</span><span className="odo" aria-hidden="true"><span>{column}</span></span></dd>
+      <dd ref={ref}><span className="sr">{n}</span>{[...String(n)].map((d, i) => <span className="odo" aria-hidden="true" key={i}><span>{column(Number(d))}</span></span>)}</dd>
     </div>
   )
 }

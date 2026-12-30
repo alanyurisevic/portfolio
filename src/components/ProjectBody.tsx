@@ -3,6 +3,7 @@ import { pathOf, type Project } from '../content/projects'
 import { Film, Wipe } from './Demos'
 import { Phones } from './Phones'
 import { Button, Link, Reveal, Split } from './Text'
+import { GlobeVideo, JournalVideo } from './Video'
 
 type Props = { project: Project; next: Project; titleId?: string; onNext?: (e: MouseEvent, p: Project) => void }
 
@@ -24,7 +25,11 @@ export function ProjectBody({ project: p, next, titleId, onNext }: Props) {
           </div>
         </Reveal>
       </section>
-      <div className={`dark case-demo ${p.demo}-demo`}>{p.demo === 'film' ? <Film /> : <div className="wrap">{p.demo === 'wipe' ? <Wipe /> : <Phones />}</div>}</div>
+      <div className={`dark case-demo ${p.demo}-demo`}>
+        {p.demo === 'film' ? <Film><GlobeVideo label="Scrolling through Globe Journey, from sunrise over the Earth to one idea spreading between cities" /></Film>
+          : p.demo === 'art' ? <Film><JournalVideo label="The journal’s pages turning, one at a time and then many at once" /></Film>
+          : <div className="wrap">{p.demo === 'wipe' ? <Wipe /> : <Phones />}</div>}
+      </div>
       <section className="case-how wrap" aria-labelledby="how">
         <h2 id="how">How it works</h2>
         <ul>{p.how.map(h => <Reveal as="li" key={h.title}><h3>{h.title}</h3><p>{h.text}</p></Reveal>)}</ul>
